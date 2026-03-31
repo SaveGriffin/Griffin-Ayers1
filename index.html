@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Griffin – Audio Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ── CSS Variables (colours & fonts used everywhere) ── */
+    :root {
+      --bg:       #0d0d0d;
+      --surface:  #161616;
+      --accent:   #c9f03a;   /* lime green pop */
+      --text:     #f0ede6;
+      --muted:    #888;
+      --font-display: 'Playfair Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #222;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* ── Hero Section ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+    }
+
+    /* Decorative background circle */
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,240,58,0.08) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -55%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 2rem;
+      /* fade-in animation */
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 9vw, 7rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero p {
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0d0d0d;
+      box-shadow: 0 0 24px rgba(201,240,58,0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 0 36px rgba(201,240,58,0.55); }
+    .btn-outline {
+      border: 1px solid #444;
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Skills Strip ── */
+    .skills-strip {
+      padding: 4rem 4rem;
+      border-top: 1px solid #222;
+      border-bottom: 1px solid #222;
+    }
+    .skills-strip h2 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .skill-chip {
+      padding: 0.5rem 1.4rem;
+      border: 1px solid #2a2a2a;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--surface);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .skill-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Projects Preview ── */
+    .projects {
+      padding: 6rem 4rem;
+    }
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .section-heading h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+    .section-heading span {
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.25s, transform 0.25s;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .project-card .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .project-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .card-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      border-top: 1px solid #222;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.5rem; }
+      .skills-strip, .projects { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html" class="nav-logo">Griffin.</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <span class="hero-tag">🎧 Available for Projects</span>
+      <h1>Hi, I'm <em>Griffin</em><br>Audio Engineer</h1>
+      <p>I mix songs, score films, and craft sound for videos and marketing content — turning raw audio into something people feel.</p>
+      <div class="hero-buttons">
+        <a href="about.html" class="btn btn-primary">Learn About Me</a>
+        <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Strip -->
+  <section class="skills-strip">
+    <h2>What I work with</h2>
+    <div class="skills-grid">
+      <span class="skill-chip">Song Mixing</span>
+      <span class="skill-chip">Music Production</span>
+      <span class="skill-chip">Film Sound</span>
+      <span class="skill-chip">Video Audio</span>
+      <span class="skill-chip">Marketing Content</span>
+      <span class="skill-chip">Pro Tools</span>
+      <span class="skill-chip">Sound Design</span>
+      <span class="skill-chip">Mastering</span>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects">
+    <div class="section-heading">
+      <h2>Projects</h2>
+      <span>Selected work</span>
+    </div>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="card-icon">🎵</div>
+        <h3>Song Mixing</h3>
+        <p>Full mix sessions for artists across genres — balancing levels, EQ, compression, and effects to make tracks radio-ready.</p>
+        <span class="card-tag">Music · Mixing · Mastering</span>
+      </div>
+
+      <div class="project-card">
+        <div class="card-icon">🎬</div>
+        <h3>Film & Video Sound</h3>
+        <p>Audio post-production for short films and indie projects — dialogue cleanup, foley, score integration, and final mix.</p>
+        <span class="card-tag">Film · Post-Production</span>
+      </div>
+
+      <div class="project-card">
+        <div class="card-icon">📣</div>
+        <h3>Marketing Audio</h3>
+        <p>Crisp, punchy sound design and voiceover mixing for ads, brand videos, and social media content that cuts through the noise.</p>
+        <span class="card-tag">Marketing · Branding · Video</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Griffin · Audio Engineer · Made with ❤️</p>
+  </footer>
+
+</body>
+</html>

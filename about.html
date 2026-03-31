@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Griffin – About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:       #0d0d0d;
+      --surface:  #161616;
+      --accent:   #c9f03a;
+      --text:     #f0ede6;
+      --muted:    #888;
+      --font-display: 'Playfair Display', serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── Navigation (same across all pages) ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 4rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #222;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+    /* ── Page wrapper ── */
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 9rem 2rem 6rem;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    /* ── Page Title ── */
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .page-title em { font-style: italic; color: var(--accent); }
+    .page-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 4rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Bio Block ── */
+    .bio {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 4rem;
+      margin-bottom: 5rem;
+      align-items: start;
+    }
+
+    /* Avatar placeholder */
+    .avatar-box {
+      aspect-ratio: 1;
+      background: var(--surface);
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 5rem;
+    }
+
+    .bio-text h2 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+    .bio-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      font-size: 0.97rem;
+    }
+
+    /* ── Skills with progress bars ── */
+    .skills-section { margin-bottom: 5rem; }
+    .skills-section h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+    .skill-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.4rem;
+    }
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+    }
+    .skill-label span:last-child { color: var(--accent); }
+    .bar-track {
+      height: 6px;
+      background: #222;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      /* The width is set inline on each bar */
+      animation: growBar 1s ease both;
+    }
+    @keyframes growBar {
+      from { transform: scaleX(0); transform-origin: left; }
+      to   { transform: scaleX(1); transform-origin: left; }
+    }
+
+    /* ── Fun facts / hobbies ── */
+    .hobbies { margin-bottom: 5rem; }
+    .hobbies h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+    .hobby-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .hobby-card {
+      background: var(--surface);
+      border: 1px solid #222;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .hobby-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+    .hobby-card .icon { font-size: 2rem; margin-bottom: 0.6rem; }
+    .hobby-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* ── CTA ── */
+    .cta-bar {
+      background: var(--surface);
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .cta-bar h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+    }
+    .cta-bar p { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #0d0d0d;
+      box-shadow: 0 0 24px rgba(201,240,58,0.35);
+    }
+    .btn-primary:hover { box-shadow: 0 0 36px rgba(201,240,58,0.55); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 2.5rem;
+      border-top: 1px solid #222;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 650px) {
+      nav { padding: 1rem 1.5rem; }
+      .bio { grid-template-columns: 1fr; gap: 2rem; }
+      .avatar-box { max-width: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html" class="nav-logo">Griffin.</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+
+    <!-- Page Title -->
+    <h1 class="page-title">About <em>Me</em></h1>
+    <p class="page-subtitle">A little background on who I am and what I love to do.</p>
+
+    <!-- Bio -->
+    <div class="bio">
+      <div class="avatar-box">🎧</div>
+      <div class="bio-text">
+        <h2>Hey, I'm Griffin!</h2>
+        <p>I'm an audio engineer with a passion for making sound feel alive. Whether it's a song mix that hits just right, a film scene that pulls you in, or a marketing video that demands attention — great audio is what makes it all work.</p>
+        <p>I specialise in song mixing and mastering, audio post-production for film and video, and crafting polished soundscapes for marketing and brand content.</p>
+        <p>Outside the studio, you'll find me hunting for new music, obsessing over gear, or watching films just to listen to how they sound.</p>
+      </div>
+    </div>
+
+    <!-- Skills with bars -->
+    <div class="skills-section">
+      <h2>My Skills</h2>
+
+      <div class="skill-row">
+        <div class="skill-label"><span>Song Mixing</span><span>95%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:95%"></div></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-label"><span>Mastering</span><span>90%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:90%"></div></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-label"><span>Film & Video Audio</span><span>85%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-label"><span>Sound Design</span><span>80%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-label"><span>Marketing Audio</span><span>88%</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+      </div>
+    </div>
+
+    <!-- Hobbies -->
+    <div class="hobbies">
+      <h2>Hobbies &amp; Interests</h2>
+      <div class="hobby-grid">
+        <div class="hobby-card">
+          <div class="icon">🎵</div>
+          <p>Music</p>
+        </div>
+        <div class="hobby-card">
+          <div class="icon">🎬</div>
+          <p>Film</p>
+        </div>
+        <div class="hobby-card">
+          <div class="icon">🎛️</div>
+          <p>Gear & Studio</p>
+        </div>
+        <div class="hobby-card">
+          <div class="icon">🎤</div>
+          <p>Recording</p>
+        </div>
+        <div class="hobby-card">
+          <div class="icon">🔊</div>
+          <p>Live Sound</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-bar">
+      <div>
+        <h3>Want to work together?</h3>
+        <p>I'm always open to new projects and collaborations.</p>
+      </div>
+      <a href="contact.html" class="btn btn-primary">Contact Me →</a>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 Griffin · Audio Engineer · Made with ❤️</p>
+  </footer>
+
+</body>
+</html>
